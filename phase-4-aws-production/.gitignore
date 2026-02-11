@@ -1,0 +1,191 @@
+# =====================================================
+# Phase 4 - AWS Production - .gitignore
+# =====================================================
+
+# ----- Terraform -----
+# Fichiers d'etat local
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Fichiers de plan
+*.tfplan
+*.plan
+plan.out
+
+# Fichiers de variables sensibles
+*.tfvars
+!example.tfvars
+!terraform.tfvars.example
+
+# Crash logs Terraform
+crash.log
+crash.*.log
+
+# Override files (utilises pour la configuration locale)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ----- AWS -----
+# Credentials AWS (NE JAMAIS COMMITTER)
+.aws/
+aws-credentials*
+*.pem
+*.key
+*.pub
+
+# Fichiers de session temporaires
+.aws-session
+.aws-token
+
+# ----- Environnement -----
+# Fichiers d'environnement
+.env
+.env.*
+!.env.example
+!.env.template
+*.env
+
+# Variables d'environnement exportees
+env.sh
+export_env.sh
+
+# ----- Secrets et certificats -----
+# Cles privees
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# Certificats (garder les publics si necessaire)
+# *.crt
+# *.cert
+
+# Fichiers de secrets
+secrets/
+*.secret
+*-secret.json
+*-secret.yaml
+
+# HashiCorp Vault tokens
+.vault-token
+
+# ----- IDE et editeurs -----
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains (IntelliJ, GoLand, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+\#*\#
+.\#*
+
+# ----- OS -----
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ----- Logs -----
+*.log
+logs/
+*.log.*
+
+# ----- Docker -----
+# Ne pas ignorer les Dockerfiles
+# Ignorer les fichiers de build Docker locaux
+docker-compose.override.yml
+.docker/
+
+# ----- Node.js (si utilise pour Lambda ou frontend) -----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ----- Python (si utilise pour Lambda ou scripts) -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+
+# ----- Binaires et archives -----
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ----- Fichiers temporaires -----
+tmp/
+temp/
+.tmp/
+*.tmp
+*.bak
+*.backup
+*.orig
+
+# ----- Ansible (si utilise) -----
+*.retry
+
+# ----- Fichiers de test -----
+# Rapports de couverture
+coverage/
+htmlcov/
+.coverage
+*.cover
+
+# Resultats de tests
+test-results/
+junit-*.xml
+
+# ----- Diagrammes et documentation generee -----
+*.drawio.bak
+*.plantuml.png
+
+# ----- Kubernetes (fichiers generes) -----
+kubeconfig
+*.kubeconfig

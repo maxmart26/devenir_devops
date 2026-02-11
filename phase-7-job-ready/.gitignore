@@ -1,0 +1,238 @@
+# =============================================================================
+# Phase 7 - Job Ready : .gitignore
+# =============================================================================
+# Ce fichier definit les patterns de fichiers a ignorer par Git pour la
+# phase de preparation professionnelle DevOps.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Fichiers personnels et sensibles
+# ---------------------------------------------------------------------------
+# CV et documents personnels avec informations privees
+*.private.*
+*-personnel.*
+*-confidentiel.*
+mon-cv.*
+cv-final.*
+cv-draft.*
+lettre-motivation.*
+cover-letter.*
+
+# Informations de salaire et negociation
+salaire*.md
+negociation*.md
+offres-emploi.*
+suivi-candidatures.*
+
+# Notes d'entretien personnelles
+notes-entretien-*
+retour-entretien-*
+feedback-*
+
+# ---------------------------------------------------------------------------
+# Identifiants et secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials*
+*secret*
+*password*
+*token*
+
+# AWS
+.aws/
+aws-credentials
+*.aws
+
+# Kubernetes secrets exportes
+*-secret.yaml
+*-secret.yml
+kubeconfig*
+.kube/
+
+# ---------------------------------------------------------------------------
+# Terraform
+# ---------------------------------------------------------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfvars
+!example.tfvars
+!terraform.tfvars.example
+
+# Terraform lock (garder ou ignorer selon preference)
+# .terraform.lock.hcl
+
+# ---------------------------------------------------------------------------
+# Docker
+# ---------------------------------------------------------------------------
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# ---------------------------------------------------------------------------
+# IDE et editeurs
+# ---------------------------------------------------------------------------
+# VSCode
+.vscode/
+*.code-workspace
+
+# IntelliJ / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ---------------------------------------------------------------------------
+# Systeme d'exploitation
+# ---------------------------------------------------------------------------
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+
+# ---------------------------------------------------------------------------
+# Logs et fichiers temporaires
+# ---------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+.tmp/
+.temp/
+*.bak
+*.backup
+*.orig
+*.cache
+
+# ---------------------------------------------------------------------------
+# Node.js (si utilise pour des outils)
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ---------------------------------------------------------------------------
+# Python (si utilise pour des scripts)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+.env/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+
+# ---------------------------------------------------------------------------
+# Artefacts de build et binaires
+# ---------------------------------------------------------------------------
+*.exe
+*.dll
+*.dylib
+*.bin
+*.out
+*.o
+*.a
+*.lib
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ---------------------------------------------------------------------------
+# Diagrammes et exports
+# ---------------------------------------------------------------------------
+# Garder les sources, ignorer les exports lourds
+*.drawio.bak
+*.excalidraw.bak
+
+# PDF generes (garder les sources Markdown)
+# *.pdf
+
+# ---------------------------------------------------------------------------
+# Helm
+# ---------------------------------------------------------------------------
+charts/*.tgz
+*.tgz
+
+# ---------------------------------------------------------------------------
+# Monitoring / Grafana
+# ---------------------------------------------------------------------------
+grafana-data/
+prometheus-data/
+
+# ---------------------------------------------------------------------------
+# Fichiers de certification / examen
+# ---------------------------------------------------------------------------
+# Dumps d'examen (interdit et contraire a l'ethique)
+dumps/
+braindumps/
+exam-dumps/
+*.dump
+
+# Notes de revision personnelles (optionnel)
+# revision-perso/
+
+# ---------------------------------------------------------------------------
+# Divers
+# ---------------------------------------------------------------------------
+.history/
+.ionide/
+.metals/
+.bloop/

@@ -1,0 +1,185 @@
+# ============================================
+# Phase 2 - CI/CD : Fichiers a ignorer
+# ============================================
+
+# ------------------------------------------
+# Artifacts de build CI/CD
+# ------------------------------------------
+*.tar
+*.tar.gz
+*.zip
+build/
+dist/
+out/
+artifacts/
+coverage/
+test-results/
+junit-reports/
+*.junit.xml
+*.lcov
+
+# ------------------------------------------
+# Docker
+# ------------------------------------------
+*.tar
+docker-compose.override.yml
+.docker/
+tmp-docker-context/
+
+# ------------------------------------------
+# Node.js (pour les apps de demo)
+# ------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+package-lock.json
+yarn.lock
+
+# ------------------------------------------
+# Python (pour les scripts de test)
+# ------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+.env/
+pip-log.txt
+
+# ------------------------------------------
+# Secrets et credentials (CRITIQUE)
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+service-account.json
+aws-credentials
+.aws/
+secrets.yml
+secrets.yaml
+vault-token
+*.secret
+
+# ------------------------------------------
+# Terraform (si utilise dans les pipelines)
+# ------------------------------------------
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+.terraform.lock.hcl
+terraform.tfvars
+*.auto.tfvars
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ------------------------------------------
+# IDE et editeurs
+# ------------------------------------------
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------
+# OS
+# ------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------
+# Logs
+# ------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------
+# GitHub Actions local (act)
+# ------------------------------------------
+.actrc
+.secrets
+bin/
+
+# ------------------------------------------
+# Trivy (scanner de vulnerabilites)
+# ------------------------------------------
+trivy-report.json
+trivy-report.html
+trivy-results.sarif
+.trivyignore
+
+# ------------------------------------------
+# Hadolint
+# ------------------------------------------
+hadolint-report.json
+
+# ------------------------------------------
+# Cache de pipeline
+# ------------------------------------------
+.cache/
+.npm-cache/
+.pip-cache/
+.gradle-cache/
+
+# ------------------------------------------
+# Rapports de tests et couverture
+# ------------------------------------------
+coverage/
+htmlcov/
+.nyc_output/
+*.coverage
+coverage.xml
+cobertura.xml
+lcov.info
+clover.xml
+
+# ------------------------------------------
+# Fichiers temporaires de deploiement
+# ------------------------------------------
+deploy-manifest.json
+task-definition-*.json
+appspec-generated.yml
+deployment-id.txt
+
+# ------------------------------------------
+# Fichiers de notes personnelles
+# ------------------------------------------
+NOTES.md
+TODO.md
+scratch.*
+temp.*
+tmp.*

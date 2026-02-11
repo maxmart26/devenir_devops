@@ -1,0 +1,194 @@
+# =============================================================================
+# Phase 5 - Kubernetes & EKS : .gitignore
+# =============================================================================
+
+# ---- Terraform ----
+# Repertoires Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+
+# Fichiers d'etat Terraform (JAMAIS commit en prod)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Fichiers de plan Terraform
+*.tfplan
+*.plan
+*.out
+
+# Variables sensibles Terraform
+*.auto.tfvars
+*.auto.tfvars.json
+terraform.tfvars
+secret.tfvars
+
+# ---- Kubernetes ----
+# Fichiers kubeconfig
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+.kube/
+
+# Fichiers de secrets Kubernetes en clair
+*-secret.yaml
+*-secret.yml
+secrets/
+!*-secret-template.yaml
+
+# Fichiers generes par kubectl
+kubectl-output/
+*.decoded
+
+# ---- Helm ----
+# Charts telecharges (dependances)
+**/charts/*.tgz
+**/charts/lock
+**/.helmignore
+
+# Fichiers de packaging Helm
+*.tgz
+.helm/
+
+# Helm release files
+**/Chart.lock
+
+# ---- AWS / EKS ----
+# Credentials AWS
+.aws/
+credentials
+aws-credentials
+*.pem
+*.key
+*.crt
+*.cert
+
+# Fichiers generes par eksctl
+eksctl-output/
+
+# ---- ArgoCD ----
+# Fichiers de configuration locale ArgoCD
+argocd-config/
+.argocd/
+
+# ---- Secrets et fichiers sensibles ----
+# Fichiers d'environnement
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Fichiers de secrets generiques
+**/secret*
+!**/secret*.example
+!**/secret*.template
+!**/secrets.md
+!**/configmaps-secrets/
+
+# Cles privees et certificats
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519
+
+# Tokens et mots de passe
+token
+token.txt
+password
+password.txt
+*.token
+
+# ---- IDE et editeurs ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+logs/
+*.log.*
+
+# ---- Docker ----
+# Pas de fichiers Docker build locaux
+docker-output/
+
+# ---- Node.js (pour les apps de test) ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ---- Python (pour les apps de test) ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# ---- Go (pour les apps de test) ----
+vendor/
+*.exe
+*.exe~
+*.dll
+*.dylib
+
+# ---- Tests et couverture ----
+coverage/
+*.cover
+.coverage
+htmlcov/
+test-results/
+junit-*.xml
+
+# ---- Fichiers temporaires ----
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+*.orig
+
+# ---- Kustomize ----
+# Fichiers generes par Kustomize
+kustomize-output/
+kustomize-build/
+
+# ---- Fichiers de load testing ----
+load-test-results/
+*.jtl
+*.csv.gz
+
+# ---- Divers ----
+# Fichiers binaires
+*.bin
+*.dat
+*.dump
+
+# Archives
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Documentation generee
+site/
+_site/
+public/
